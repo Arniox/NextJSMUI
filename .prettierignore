@@ -1,0 +1,6 @@
+# ignore chatmode.md
+*.chatmode.md
+*.instructions.md
+
+# Never format MCP memory (JSONL shape)
+.github/memory.json
