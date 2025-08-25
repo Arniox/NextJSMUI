@@ -20,7 +20,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to see the r
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project uses a custom `Open Sans` font stack defined via CSS variables.
 
 ## Learn More
 
@@ -28,6 +28,7 @@ This project uses several modern web technologies and tools:
 
 - [Next.js Documentation](https://nextjs.org/docs) - React framework for production.
 - [React Documentation](https://react.dev/) - UI library for building interfaces.
+- [Material UI Documentation](https://mui.com/material-ui/) - React components implementing Material Design with theming (light/dark via CSS variables).
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs) - Utility-first CSS framework.
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/) - Typed JavaScript at scale.
 - [ESLint Documentation](https://eslint.org/docs/latest/) - Linting for code quality.
@@ -35,9 +36,3 @@ This project uses several modern web technologies and tools:
 - [Rimraf Documentation](https://www.npmjs.com/package/rimraf) - Clean up build artifacts.
 
 For more information, check out the documentation for each tool above.
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
