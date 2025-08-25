@@ -1,16 +1,6 @@
 @import "tailwindcss";
 
-/* 1. Base box model */
-*,
-*::before,
-*::after {
-	box-sizing: border-box;
-}
-
-/* 2. Scroll behavior & text rendering defaults */
-html {
-	-webkit-text-size-adjust: 100%;
-}
+/* Tailwind preflight already normalizes box-sizing & -webkit-text-size-adjust */
 
 /* 3. CSS custom properties (light as default) */
 :root {
@@ -18,7 +8,7 @@ html {
 	--foreground: #171717;
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
-	--font-open-sans: "Open Sans", system-ui, sans-serif;
+	/* --font-open-sans variable injected by next/font in layout.tsx */
 	color-scheme: light dark; /* expose both to UA */
 }
 
@@ -29,11 +19,25 @@ html {
 	}
 }
 
+/* High contrast user preference adjustments */
+@media (prefers-contrast: more) {
+	:root {
+		--foreground: #000000;
+		--background: #ffffff;
+	}
+	:focus-visible {
+		outline-width: 3px;
+	}
+}
+
+@media (prefers-contrast: less) {
+	:root {
+		--foreground: #2d2d2d;
+	}
+}
+
 body {
-	margin: 0;
-	min-height: 100dvh;
-	background-color: var(--background);
-	color: var(--foreground);
+	/* Structural / fallback styling that isn't covered by Tailwind utility classes */
 	font-family:
 		var(--font-open-sans),
 		system-ui,
@@ -45,14 +49,7 @@ body {
 		Ubuntu,
 		Cantarell,
 		sans-serif;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizeLegibility;
-}
-
-html,
-body {
-	width: 100%;
 }
 
 /* Improve focus visibility */
@@ -72,9 +69,4 @@ body {
 	}
 }
 
-/* Next.js root */
-#__next,
-body,
-html {
-	height: 100%;
-}
+/* App Router renders directly into <body>; height utilities applied via Tailwind classes */
