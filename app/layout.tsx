@@ -1,8 +1,10 @@
-import { Experimental_CssVarsProvider as CssVarsProvider } from "@mui/material/styles";
+// Color scheme init must be a client component wrapper to avoid server invocation errors
 import type { Metadata } from "next";
 import { Open_Sans } from "next/font/google";
+import ColorSchemeScript from "./ColorSchemeScript";
 import "./globals.css";
 import { AppThemeProvider, ColorModeToggle } from "./theme";
+import ThemeRegistry from "./ThemeRegistry";
 // Load Open Sans via next/font for optimized loading & automatic font-display handling.
 const openSans = Open_Sans({
 	subsets: ["latin"],
@@ -17,16 +19,15 @@ export const metadata: Metadata = {
 };
 
 // Minimal wrapper to ensure color scheme is applied during SSR
+// Provide AppThemeProvider (already wraps ThemeProvider) and mount the toggle.
 function MuiProviders({ children }: { children: React.ReactNode }) {
 	return (
-		<CssVarsProvider defaultMode="system" disableTransitionOnChange>
-			<AppThemeProvider>
-				<div style={{ position: "fixed", top: 8, right: 8, zIndex: 999 }}>
-					<ColorModeToggle />
-				</div>
-				{children}
-			</AppThemeProvider>
-		</CssVarsProvider>
+		<AppThemeProvider>
+			{children}
+			<div style={{ position: "fixed", top: 8, right: 8, zIndex: 999 }}>
+				<ColorModeToggle />
+			</div>
+		</AppThemeProvider>
 	);
 }
 
@@ -34,7 +35,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body className={`${openSans.variable} bg-app text-foreground min-h-screen font-sans antialiased`}>
-				<MuiProviders>{children}</MuiProviders>
+				<ColorSchemeScript />
+				<ThemeRegistry>
+					<MuiProviders>{children}</MuiProviders>
+				</ThemeRegistry>
 			</body>
 		</html>
 	);

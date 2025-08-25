@@ -6,35 +6,36 @@ import IconButton from "@mui/material/IconButton";
 import { createTheme, ThemeProvider, useColorScheme } from "@mui/material/styles";
 import React from "react";
 
-// Create a base theme with both light and dark color schemes.
-const getTheme = (mode: "light" | "dark") =>
-	createTheme({
-		cssVariables: true,
-		colorSchemes: {
-			light: {
-				palette: {
-					primary: { main: "#1976d2" },
-					background: { default: "var(--background)", paper: "var(--background)" },
-					text: { primary: "var(--foreground)" },
-				},
-			},
-			dark: {
-				palette: {
-					primary: { main: "#90caf9" },
-					background: { default: "var(--background)", paper: "var(--background)" },
-					text: { primary: "var(--foreground)" },
-				},
+// Single static theme; MUI handles mode switching via CSS vars without recreating theme.
+const theme = createTheme({
+	cssVariables: true,
+	colorSchemes: {
+		light: {
+			palette: {
+				primary: { main: "#1976d2" },
+				background: { default: "#ffffff", paper: "#ffffff" },
+				text: { primary: "#171717" },
 			},
 		},
-		defaultColorScheme: mode,
-		typography: {
-			fontFamily: "var(--font-open-sans), system-ui, sans-serif",
+		dark: {
+			palette: {
+				primary: { main: "#90caf9" },
+				background: { default: "#0a0a0a", paper: "#0a0a0a" },
+				text: { primary: "#ededed" },
+			},
 		},
-	});
+	},
+	defaultColorScheme: "light",
+	typography: {
+		fontFamily: "var(--font-open-sans), system-ui, sans-serif",
+	},
+});
 
 export const ColorModeToggle: React.FC = () => {
+	const [mounted, setMounted] = React.useState(false);
+	React.useEffect(() => setMounted(true), []);
 	const { mode, setMode } = useColorScheme();
-	if (!mode) return null;
+	if (!mounted || !mode) return null;
 	return (
 		<IconButton color="inherit" onClick={() => setMode(mode === "light" ? "dark" : "light")} aria-label="toggle color mode" size="small">
 			{mode === "light" ? <DarkModeIcon fontSize="small" /> : <LightModeIcon fontSize="small" />}
@@ -42,13 +43,9 @@ export const ColorModeToggle: React.FC = () => {
 	);
 };
 
-export const AppThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-	const { mode = "light" } = useColorScheme();
-	const theme = React.useMemo(() => getTheme((mode as "light" | "dark") || "light"), [mode]);
-	return (
-		<ThemeProvider theme={theme}>
-			<CssBaseline />
-			{children}
-		</ThemeProvider>
-	);
-};
+export const AppThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+	<ThemeProvider theme={theme}>
+		<CssBaseline />
+		{children}
+	</ThemeProvider>
+);
