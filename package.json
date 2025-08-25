@@ -1,0 +1,38 @@
+{
+	"name": "temp-init",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev --turbopack",
+		"preview": "next build --turbopack && next dev --turbopack",
+		"clean": "rimraf .next",
+		"build": "next build --turbopack",
+		"start": "next start",
+		"prod": "next build --turbopack && next start",
+		"refresh": "rimraf .next && next build --turbopack",
+		"restart": "rimraf .next && next build --turbopack && next start",
+		"format": "npx prettier . --write"
+	},
+	"dependencies": {
+		"next": "15.5.0",
+		"react": "19.1.0",
+		"react-dom": "19.1.0"
+	},
+	"devDependencies": {
+		"@eslint/eslintrc": "^3",
+		"@eslint/js": "^9.34.0",
+		"@tailwindcss/postcss": "^4",
+		"@types/node": "^20",
+		"@types/react": "^19",
+		"@types/react-dom": "^19",
+		"eslint": "^9.34.0",
+		"eslint-config-next": "^15.5.0",
+		"eslint-config-prettier": "^10.1.8",
+		"prettier": "^3.6.2",
+		"prettier-plugin-tailwindcss": "^0.6.14",
+		"rimraf": "^6.0.1",
+		"tailwindcss": "^4",
+		"typescript": "^5.9.2",
+		"typescript-eslint": "^8.41.0"
+	}
+}
