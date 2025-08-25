@@ -1,10 +1,15 @@
 import { Experimental_CssVarsProvider as CssVarsProvider } from "@mui/material/styles";
 import type { Metadata } from "next";
-// Geist fonts removed per design spec; using CSS variable for Open Sans only.
+import { Open_Sans } from "next/font/google";
 import "./globals.css";
 import { AppThemeProvider, ColorModeToggle } from "./theme";
-
-// (Optional) If later you decide to load Open Sans via next/font, import and assign its variable here.
+// Load Open Sans via next/font for optimized loading & automatic font-display handling.
+const openSans = Open_Sans({
+	subsets: ["latin"],
+	variable: "--font-open-sans",
+	weight: ["300", "400", "500", "600", "700", "800"],
+	display: "swap", // font-display strategy
+});
 
 export const metadata: Metadata = {
 	title: "Create Next App",
@@ -28,7 +33,7 @@ function MuiProviders({ children }: { children: React.ReactNode }) {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="en" suppressHydrationWarning>
-			<body className="antialiased">
+			<body className={`${openSans.variable} bg-app text-foreground min-h-screen font-sans antialiased`}>
 				<MuiProviders>{children}</MuiProviders>
 			</body>
 		</html>
