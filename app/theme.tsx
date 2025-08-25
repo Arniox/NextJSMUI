@@ -8,7 +8,7 @@ import React from "react";
 
 // Single static theme; MUI handles mode switching via CSS vars without recreating theme.
 const theme = createTheme({
-	cssVariables: true,
+	cssVariables: { colorSchemeSelector: "class" },
 	colorSchemes: {
 		light: {
 			palette: {
